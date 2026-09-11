@@ -1,4 +1,4 @@
-# DemoApiScalarGalaxy Swift API
+# ScalarGalaxy Swift API
 
 ## Types
 

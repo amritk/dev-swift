@@ -1,6 +1,6 @@
-# DemoApiScalarGalaxy Swift API Library
+# ScalarGalaxy Swift API Library
 
-This package provides convenient access to the DemoApiScalarGalaxy REST API from Swift applications.
+This package provides convenient access to the ScalarGalaxy REST API from Swift applications.
 It is generated from your OpenAPI document with typed Codable models, async resource methods, pagination helpers, and Swift 5.10+ support.
 
 The full generated API reference is available in `api.md` and the operation inventory is available in `reference.md`.
@@ -20,7 +20,7 @@ Instantiate the generated client and call async methods from resource clients.
 ```swift
 import DevSwiftPkgTest
 
-let client = DemoApiScalarGalaxy()
+let client = ScalarGalaxy()
 let response = try await client.planets.list()
 ```
 

@@ -5,6 +5,6 @@ import XCTest
 
 final class DevSwiftPkgTestSmokeTests: XCTestCase {
     func testConstructsClient() {
-        XCTAssertNotNil(DemoApiScalarGalaxy())
+        XCTAssertNotNil(ScalarGalaxy())
     }
 }

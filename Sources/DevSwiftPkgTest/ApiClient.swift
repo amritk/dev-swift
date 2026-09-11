@@ -32,14 +32,14 @@ public struct ClientOptions: Sendable {
         session: URLSession = .shared,
         decoder: JSONDecoder = JSONDecoder(),
         encoder: JSONEncoder = JSONEncoder(),
-        bearerAuth: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_BEARER_AUTH"],
-        basicAuthUsername: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_BASIC_AUTH_USERNAME"],
-        basicAuthPassword: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_BASIC_AUTH_PASSWORD"],
-        apiKeyHeader: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_API_KEY_HEADER"],
-        apiKeyQuery: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_API_KEY_QUERY"],
-        apiKeyCookie: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_API_KEY_COOKIE"],
-        oAuth2: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_O_AUTH2"],
-        openIDConnect: String? = ProcessInfo.processInfo.environment["DEMO_API_SCALAR_GALAXY_OPEN_ID_CONNECT"],
+        bearerAuth: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_BEARER_AUTH"],
+        basicAuthUsername: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_BASIC_AUTH_USERNAME"],
+        basicAuthPassword: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_BASIC_AUTH_PASSWORD"],
+        apiKeyHeader: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_API_KEY_HEADER"],
+        apiKeyQuery: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_API_KEY_QUERY"],
+        apiKeyCookie: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_API_KEY_COOKIE"],
+        oAuth2: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_O_AUTH2"],
+        openIDConnect: String? = ProcessInfo.processInfo.environment["SCALAR_GALAXY_OPEN_ID_CONNECT"],
     ) {
         self.baseURL = baseURL
         self.timeout = timeout

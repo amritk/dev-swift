@@ -1,4 +1,4 @@
-# DemoApiScalarGalaxy Swift SDK Reference
+# ScalarGalaxy Swift SDK Reference
 
 ## Operations
 

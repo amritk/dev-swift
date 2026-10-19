@@ -2,14 +2,14 @@
 
 ## Operations
 
-### planets.list
+### client.planets.list
 
 Get all planets
 
 - HTTP: `GET /planets`
 - Response body: `application/json`
 
-### planets.create
+### client.planets.create
 
 Create a planet
 
@@ -18,7 +18,7 @@ Create a planet
 - Response body: `application/json`
 - Errors: `400, 403`
 
-### planets.retrieve
+### client.planets.retrieve
 
 Get a planet
 
@@ -26,7 +26,7 @@ Get a planet
 - Response body: `application/json`
 - Errors: `404`
 
-### planets.update
+### client.planets.update
 
 Update a planet
 
@@ -35,14 +35,14 @@ Update a planet
 - Response body: `application/json`
 - Errors: `400, 403, 404`
 
-### planets.delete
+### client.planets.delete
 
 Delete a planet
 
 - HTTP: `DELETE /planets/{planetId}`
 - Errors: `404`
 
-### planets.uploadImage
+### client.planets.uploadImage
 
 Upload an image to a planet
 
@@ -51,7 +51,7 @@ Upload an image to a planet
 - Response body: `application/json`
 - Errors: `400, 403, 404`
 
-### celestialBodies.create
+### client.celestialBodies.create
 
 Create a celestial body
 
@@ -59,7 +59,7 @@ Create a celestial body
 - Request body: `application/json`
 - Response body: `application/json`
 
-### authentication.createUser
+### client.authentication.createUser
 
 Create a user
 
@@ -68,7 +68,7 @@ Create a user
 - Response body: `application/json`
 - Errors: `400, 401, 403, 409, 422`
 
-### authentication.createToken
+### client.authentication.createToken
 
 Get a token
 
@@ -77,7 +77,7 @@ Get a token
 - Response body: `application/json`
 - Errors: `400, 401, 403`
 
-### authentication.listMe
+### client.authentication.listMe
 
 Get authenticated user
 

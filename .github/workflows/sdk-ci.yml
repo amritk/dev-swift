@@ -13,9 +13,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # The official Swift image, so the job builds with the toolchain the package is generated
+    # against. It also carries swift-format, which ships inside the toolchain. The tag names a
+    # release line rather than a digest on purpose: it picks up that line's patch releases, as the
+    # generator's own toolchain install does.
+    container: swift:6.3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
-        with:
-          swift-version: "5.10"
       - run: swift test

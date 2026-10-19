@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "lineLength": 100,
+  "indentation": {
+    "spaces": 4
+  },
+  "indentConditionalCompilationBlocks": true,
+  "rules": {
+    "AllPublicDeclarationsHaveDocumentation": false
+  }
+}

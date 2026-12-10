@@ -11,13 +11,37 @@ permissions:
   contents: read
 
 jobs:
+  # Two named jobs rather than a matrix so `verify` keeps the check name branch protection may
+  # already require.
   verify:
     runs-on: ubuntu-latest
     # The official Swift image, so the job builds with the toolchain the package is generated
-    # against. It also carries swift-format, which ships inside the toolchain. The tag names a
-    # release line rather than a digest on purpose: it picks up that line's patch releases, as the
-    # generator's own toolchain install does.
-    container: swift:6.3
+    # against. It also carries swift-format, which ships inside the toolchain, so the tag is the exact
+    # patch release whose swift-format the generator formats with rather than the release line: a
+    # patch release that changed swift-format would otherwise fail this job on an SDK nobody changed.
+    container: swift:6.4.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift test
+      # Verification only, never auto-fix: the SDK is generated swift-format-clean against the
+      # committed `.swift-format`, so a diff here means either hand-edited code or a regenerate that
+      # was not committed. swift-format has no check mode, so it formats in place and the diff is
+      # the assertion. Never `swift-format lint --strict`: its naming rules flag identifiers the API
+      # spells, which no edit here can rename.
+      - run: swift-format format --parallel --recursive --in-place Sources Tests Package.swift Package@swift-6.0.swift
+      # The container runs as root over a checkout the runner's own user owns, so git refuses the
+      # repository as one of dubious ownership; `actions/checkout` only trusts it for its own step.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: git diff --exit-code
+
+  # Proves the `// swift-tools-version:` in Package.swift is honest: the SDK still builds and tests
+  # on the oldest toolchain it claims to support. That toolchain cannot read the
+  # `Package@swift-6.0.swift` companion, so it builds `Package.swift` — what a consumer on it
+  # resolves. Formatting is checked once, on `verify`: swift-format only ships inside Swift 6 and
+  # newer toolchains.
+  verify-minimum:
+    runs-on: ubuntu-latest
+    container: swift:5.9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: swift test

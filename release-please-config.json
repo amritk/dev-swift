@@ -3,7 +3,7 @@
     ".": {
       "release-type": "simple",
       "extra-files": [
-        "Sources/DevSwiftPkgTest/Version.swift",
+        "Sources/ScalarGalaxy/ScalarGalaxyClient.swift",
         "README.md",
         "SKILL.md",
         ".claude/skills/scalar-galaxy-swift-sdk/SKILL.md"

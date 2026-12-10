@@ -176,7 +176,7 @@ extension ScalarGalaxyClient {
 
         /// The `User-Agent` every request carries unless ``defaultHeaders`` or the call replaces
         /// it: this SDK and its version.
-        private static let userAgent = "ScalarGalaxy/Swift " + ScalarGalaxyClient.version
+        private static let userAgent = "AmritkDevSwift/Swift " + ScalarGalaxyClient.version
 
         /// The snapshot one call sends through.
         var core: ClientCore {

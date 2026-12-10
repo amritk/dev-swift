@@ -1,11 +1,11 @@
 ---
 name: scalar-galaxy-swift-sdk
-description: "Swift SDK for Scalar Galaxy API. Use when writing Swift code that calls Scalar Galaxy API with the ScalarGalaxy package: installing it, constructing and authenticating the client, and calling API operations."
+description: "Swift SDK for Scalar Galaxy API. Use when writing Swift code that calls Scalar Galaxy API with the AmritkDevSwift package: installing it, constructing and authenticating the client, and calling API operations."
 ---
 
 # Scalar Galaxy Swift SDK
 
-Generated Swift client for Scalar Galaxy API, published as `ScalarGalaxy`. Use the generated client instead of hand-writing HTTP requests.
+Generated Swift client for Scalar Galaxy API, published as `AmritkDevSwift`. Use the generated client instead of hand-writing HTTP requests.
 
 ## Install
 
@@ -18,10 +18,10 @@ Add the package to the `dependencies` of your `Package.swift`:
 )
 ```
 
-Then add its `ScalarGalaxy` library product to the target that uses it:
+Then add its `AmritkDevSwift` library product to the target that uses it:
 
 ```swift
-.product(name: "ScalarGalaxy", package: "dev-swift")
+.product(name: "AmritkDevSwift", package: "dev-swift")
 ```
 
 To build the package on its own, run this from its root:
@@ -33,8 +33,8 @@ swift build
 ## Client setup and authentication
 
 ```swift
+import AmritkDevSwift
 import Foundation
-import ScalarGalaxy
 
 let client = ScalarGalaxyClient()
 ```
@@ -54,8 +54,8 @@ Pass credentials to the client’s initializer, or to `ScalarGalaxyClient.Config
 ## Calling operations
 
 ```swift
+import AmritkDevSwift
 import Foundation
-import ScalarGalaxy
 
 let client = ScalarGalaxyClient()
 

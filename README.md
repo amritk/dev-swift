@@ -35,10 +35,10 @@ Add the package to the `dependencies` of your `Package.swift`:
 )
 ```
 
-Then add its `ScalarGalaxy` library product to the target that uses it:
+Then add its `AmritkDevSwift` library product to the target that uses it:
 
 ```swift
-.product(name: "ScalarGalaxy", package: "dev-swift")
+.product(name: "AmritkDevSwift", package: "dev-swift")
 ```
 
 To build the package on its own, run this from its root:
@@ -52,8 +52,8 @@ swift build
 ## Usage
 
 ```swift
+import AmritkDevSwift
 import Foundation
-import ScalarGalaxy
 
 let client = ScalarGalaxyClient()
 
@@ -197,7 +197,7 @@ The same resource also has:
 - Pass a `ResponseRecorder` in `RequestOptions(recorder:)` and read `await recorder.last` afterwards for the status, headers, request id and undecoded body of the response behind a result — or behind a thrown error.
 - `APIError.rawBody`, and `ClientError.rawBody` for a body that did not decode, carry the body exactly as it arrived, so a field the SDK does not model is never lost.
 - Set `ScalarGalaxyClient.Configuration.transport` to your own `HTTPTransport` to test code that uses the client without a network. The transport sees each request’s body, which a `URLProtocol` stub cannot reliably do.
-- `Configuration` and `Environment` are nested in the client (`ScalarGalaxyClient.Configuration`, `ScalarGalaxyClient.Environment`), so they never clash with another SDK’s. The runtime’s types — `APIError`, `ClientError`, `RequestOptions`, `JSONValue` and the rest — are top-level in every generated SDK, as are this API’s own models: in a file that imports another SDK declaring a type of the same name, spell it through the module (`ScalarGalaxy.APIError`).
+- `Configuration` and `Environment` are nested in the client (`ScalarGalaxyClient.Configuration`, `ScalarGalaxyClient.Environment`), so they never clash with another SDK’s. The runtime’s types — `APIError`, `ClientError`, `RequestOptions`, `JSONValue` and the rest — are top-level in every generated SDK, as are this API’s own models: in a file that imports another SDK declaring a type of the same name, spell it through the module (`AmritkDevSwift.APIError`).
 
 <br />
 

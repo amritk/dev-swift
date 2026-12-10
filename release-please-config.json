@@ -3,11 +3,14 @@
     ".": {
       "release-type": "simple",
       "extra-files": [
-        "Sources/ScalarGalaxy/ScalarGalaxyClient.swift",
+        "Sources/AmritkDevSwift/ScalarGalaxyClient.swift",
         "README.md",
         "SKILL.md",
         ".claude/skills/scalar-galaxy-swift-sdk/SKILL.md"
-      ]
+      ],
+      "versioning": "prerelease",
+      "prerelease-type": "beta",
+      "prerelease": true
     }
   },
   "bump-minor-pre-major": true,

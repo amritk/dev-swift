@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0-beta.1](https://github.com/amritk/dev-swift/compare/v0.2.0-beta...v0.2.0-beta.1) (2026-12-10)
+
+
+### Chores
+
+* **api:** update SDK repository content ([0278e79](https://github.com/amritk/dev-swift/commit/0278e79d1f6acad10f6a80c68db0f2ad7646290f))
+* **api:** update SDK repository content ([3358f14](https://github.com/amritk/dev-swift/commit/3358f142211f886ca6f08554ea244abb94c96572))
+* **api:** update SDK repository content ([b84096d](https://github.com/amritk/dev-swift/commit/b84096dc8bbc7518c78b6f0817d3197c8a9c6cbf))
+
 ## [0.2.0-beta](https://github.com/amritk/dev-swift/compare/v0.1.0...v0.2.0-beta) (2026-12-10)
 
 

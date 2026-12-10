@@ -26,18 +26,19 @@ The full API of this library can be found in [api.md](./api.md).
 
 ## Installation
 
-Depend on a checkout of this package from your `Package.swift`, and add its library product to the target that uses it:
+Add the package to the `dependencies` of your `Package.swift`:
 
 ```swift
-dependencies: [
-    .package(path: "../ScalarGalaxy")
-],
-targets: [
-    .target(
-        name: "MyApp",
-        dependencies: [.product(name: "ScalarGalaxy", package: "ScalarGalaxy")]
-    )
-]
+.package(
+    url: "https://github.com/amritk/dev-swift.git",
+    from: "0.1.0"  // x-release-please-version
+)
+```
+
+Then add its `ScalarGalaxy` library product to the target that uses it:
+
+```swift
+.product(name: "ScalarGalaxy", package: "dev-swift")
 ```
 
 To build the package on its own, run this from its root:

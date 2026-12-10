@@ -14,7 +14,7 @@ Add the package to the `dependencies` of your `Package.swift`:
 ```swift
 .package(
     url: "https://github.com/amritk/dev-swift.git",
-    from: "0.1.0"  // x-release-please-version
+    from: "0.2.0-beta"  // x-release-please-version
 )
 ```
 

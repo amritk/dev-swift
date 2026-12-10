@@ -12,34 +12,33 @@ let swiftSettings: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "DevSwiftPkgTest",
+    name: "ScalarGalaxy",
     platforms: [
         .macOS(.v12),
         .iOS(.v15),
         .tvOS(.v15),
-        .watchOS(.v8),
         .visionOS(.v1),
     ],
     products: [
-        .library(name: "DevSwiftPkgTest", targets: ["DevSwiftPkgTest"]),
-        .library(name: "DevSwiftPkgTestTestSupport", targets: ["DevSwiftPkgTestTestSupport"]),
+        .library(name: "ScalarGalaxy", targets: ["ScalarGalaxy"]),
+        .library(name: "ScalarGalaxyTestSupport", targets: ["ScalarGalaxyTestSupport"]),
     ],
     targets: [
-        .target(name: "DevSwiftPkgTest", swiftSettings: swiftSettings),
+        .target(name: "ScalarGalaxy", swiftSettings: swiftSettings),
         .target(
-            name: "DevSwiftPkgTestTestSupport",
-            dependencies: ["DevSwiftPkgTest"],
+            name: "ScalarGalaxyTestSupport",
+            dependencies: ["ScalarGalaxy"],
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "DevSwiftPkgTestTests",
-            dependencies: ["DevSwiftPkgTest", "DevSwiftPkgTestTestSupport"],
+            name: "ScalarGalaxyTests",
+            dependencies: ["ScalarGalaxy", "ScalarGalaxyTestSupport"],
             swiftSettings: swiftSettings
         ),
-        .executableTarget(
-            name: "DevSwiftPkgTestSmokeTest",
-            dependencies: ["DevSwiftPkgTest"],
-            path: "Tests/SmokeTest",
+        .testTarget(
+            name: "ScalarGalaxySmokeTests",
+            dependencies: ["ScalarGalaxy"],
+            path: "Tests/Smoke",
             swiftSettings: swiftSettings
         ),
     ]

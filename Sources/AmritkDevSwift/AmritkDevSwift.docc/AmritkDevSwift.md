@@ -1,4 +1,4 @@
-# ``ScalarGalaxy``
+# ``AmritkDevSwift``
 
 Convenient access to the ScalarGalaxy REST API from Swift.
 

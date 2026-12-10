@@ -12,7 +12,7 @@ let swiftSettings: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "ScalarGalaxy",
+    name: "AmritkDevSwift",
     platforms: [
         .macOS(.v12),
         .iOS(.v15),
@@ -20,24 +20,24 @@ let package = Package(
         .visionOS(.v1),
     ],
     products: [
-        .library(name: "ScalarGalaxy", targets: ["ScalarGalaxy"]),
-        .library(name: "ScalarGalaxyTestSupport", targets: ["ScalarGalaxyTestSupport"]),
+        .library(name: "AmritkDevSwift", targets: ["AmritkDevSwift"]),
+        .library(name: "AmritkDevSwiftTestSupport", targets: ["AmritkDevSwiftTestSupport"]),
     ],
     targets: [
-        .target(name: "ScalarGalaxy", swiftSettings: swiftSettings),
+        .target(name: "AmritkDevSwift", swiftSettings: swiftSettings),
         .target(
-            name: "ScalarGalaxyTestSupport",
-            dependencies: ["ScalarGalaxy"],
+            name: "AmritkDevSwiftTestSupport",
+            dependencies: ["AmritkDevSwift"],
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "ScalarGalaxyTests",
-            dependencies: ["ScalarGalaxy", "ScalarGalaxyTestSupport"],
+            name: "AmritkDevSwiftTests",
+            dependencies: ["AmritkDevSwift", "AmritkDevSwiftTestSupport"],
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "ScalarGalaxySmokeTests",
-            dependencies: ["ScalarGalaxy"],
+            name: "AmritkDevSwiftSmokeTests",
+            dependencies: ["AmritkDevSwift"],
             path: "Tests/Smoke",
             swiftSettings: swiftSettings
         ),

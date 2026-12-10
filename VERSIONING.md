@@ -53,6 +53,39 @@ The git-native equivalent, if you would rather not touch the PR: push an empty c
 git commit --allow-empty -m "chore: release 1.0.0" -m "Release-As: 1.0.0"
 ```
 
+### Prerelease channel
+
+This SDK releases on the `beta` prerelease channel: every release is a prerelease version such as
+`1.2.0-beta.1`, which no package registry or module proxy treats as its stable line.
+A stable version is refused at every point it could be released:
+
+- the `Release PR version` check fails a release PR titled or versioned with one (make it a required status
+  check so such a PR cannot be merged);
+- the Scalar platform does not cut a tag or GitHub Release for it, and comments on the pull request;
+- the release workflow fails, instead of publishing, on a stable release the platform cut before
+  it refused them;
+- publishing stops before anything is built or uploaded.
+
+So an exact version you choose must be a prerelease too (`release: 1.2.0-beta.1`). To release
+on the stable line, remove `prereleaseType` from the SDK config first and regenerate. Setting
+`prerelease` to `false` in `release-please-config.json` by hand is not enough: the platform then
+cuts a stable release, but the workflows generated for the channel still refuse to publish it.
+
+If a release PR with a stable version is merged anyway, nothing is tagged or published, and the
+platform keeps refusing that pull request until you remove its `autorelease: pending` label. Then
+title the next release PR with a prerelease version (`release: 2.0.0-beta.1`): a stable version
+set by a `Release-As` commit on `scalar-next` or in `.release-please-manifest.json` otherwise carries
+into the next release PR.
+
+A stable tag that reaches the repository anyway, pushed by hand for example, publishes nothing
+here, but Go, Swift and Packagist take the tag alone as a release. Delete it and its GitHub
+Release at once (on Packagist, also delete the version it listed). A Go version anyone fetched
+before you deleted the tag stays in the Go module proxy, and `go get` prefers it to every
+prerelease as `@latest`. Withdrawing it takes a `retract` directive, which Go reads only from a
+stable release higher than the version it withdraws, so that one release has to be made with
+`prereleaseType` removed; see "Retracting a module version" in the Go modules reference before
+you plan it.
+
 ### When a release PR does not merge cleanly
 
 Nothing is ever force-pushed automatically: a release PR that conflicts with the default

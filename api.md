@@ -21,8 +21,8 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 ## Setup
 
 ```swift
+import AmritkDevSwift
 import Foundation
-import ScalarGalaxy
 
 let client = ScalarGalaxyClient()
 ```
@@ -37,8 +37,8 @@ It's easy to say you know them all, but do you really? Retrieve all the planets 
 
 | Direction | Type |
 | --- | --- |
-| Request | [`PlanetsResource.ListParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
-| Response | [`PlanetsResource.ListResponse`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Request | [`PlanetsResource.ListParams`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
+| Response | [`PlanetsResource.ListResponse`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
 
 ```swift
 let listResponse = try await client.planets.list()
@@ -51,8 +51,8 @@ Time to play god and create a new planet. What do you think? Ah, don't think too
 
 | Direction | Type |
 | --- | --- |
-| Request | [`PlanetsResource.CreateParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
-| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
+| Request | [`PlanetsResource.CreateParams`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
+| Response | [`Planet`](./Sources/AmritkDevSwift/Models/Planets/Planet.swift) |
 
 ```swift
 let planet = try await client.planets.create(name: "Mars", type: Planet.PlanetType.terrestrial)
@@ -65,7 +65,7 @@ You'll better learn a little bit more about the planets. It might come in handy 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
+| Response | [`Planet`](./Sources/AmritkDevSwift/Models/Planets/Planet.swift) |
 
 ```swift
 let planet = try await client.planets.retrieve(1)
@@ -78,8 +78,8 @@ Sometimes you make mistakes, that's fine. No worries, you can update all planets
 
 | Direction | Type |
 | --- | --- |
-| Request | [`PlanetsResource.UpdateParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
-| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
+| Request | [`PlanetsResource.UpdateParams`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
+| Response | [`Planet`](./Sources/AmritkDevSwift/Models/Planets/Planet.swift) |
 
 ```swift
 let planet = try await client.planets.update(1, name: "Mars", type: Planet.PlanetType.terrestrial)
@@ -100,8 +100,8 @@ Got a crazy good photo of a planet? Share it with the world!
 
 | Direction | Type |
 | --- | --- |
-| Request | [`PlanetsResource.UploadImageParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
-| Response | [`PlanetsResource.UploadImageResponse`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Request | [`PlanetsResource.UploadImageParams`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
+| Response | [`PlanetsResource.UploadImageResponse`](./Sources/AmritkDevSwift/Resources/PlanetsResource.swift) |
 
 ```swift
 let uploadImageResponse = try await client.planets.uploadImage(
@@ -119,8 +119,8 @@ Celestial bodies are the planets and satellites in the Scalar Galaxy.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`CelestialBodiesResource.CreateParams`](./Sources/ScalarGalaxy/Resources/CelestialBodiesResource.swift) |
-| Response | [`CelestialBody`](./Sources/ScalarGalaxy/Models/CelestialBodies/CelestialBody.swift) |
+| Request | [`CelestialBodiesResource.CreateParams`](./Sources/AmritkDevSwift/Resources/CelestialBodiesResource.swift) |
+| Response | [`CelestialBody`](./Sources/AmritkDevSwift/Models/CelestialBodies/CelestialBody.swift) |
 
 ```swift
 let celestialBody = try await client.celestialBodies.create(
@@ -139,8 +139,8 @@ Time to create a user account, eh?
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AuthenticationResource.CreateUserParams`](./Sources/ScalarGalaxy/Resources/AuthenticationResource.swift) |
-| Response | [`User`](./Sources/ScalarGalaxy/Models/Authentication/User.swift) |
+| Request | [`AuthenticationResource.CreateUserParams`](./Sources/AmritkDevSwift/Resources/AuthenticationResource.swift) |
+| Response | [`User`](./Sources/AmritkDevSwift/Models/Authentication/User.swift) |
 
 ```swift
 let user = try await client.authentication.createUser(
@@ -157,8 +157,8 @@ Yeah, this is the boring security stuff. Just get your super secret token and mo
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AuthenticationResource.CreateTokenParams`](./Sources/ScalarGalaxy/Resources/AuthenticationResource.swift) |
-| Response | [`Token`](./Sources/ScalarGalaxy/Models/Authentication/Token.swift) |
+| Request | [`AuthenticationResource.CreateTokenParams`](./Sources/AmritkDevSwift/Resources/AuthenticationResource.swift) |
+| Response | [`Token`](./Sources/AmritkDevSwift/Models/Authentication/Token.swift) |
 
 ```swift
 let token = try await client.authentication.createToken(
@@ -174,7 +174,7 @@ Find yourself they say. That's what you can do here.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`User`](./Sources/ScalarGalaxy/Models/Authentication/User.swift) |
+| Response | [`User`](./Sources/AmritkDevSwift/Models/Authentication/User.swift) |
 
 ```swift
 let user = try await client.authentication.listMe()

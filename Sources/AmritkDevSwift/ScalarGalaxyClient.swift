@@ -63,7 +63,7 @@ public struct ScalarGalaxyClient: Sendable {
     var core: ClientCore { configuration.core }
 
     /// The version of this SDK. Sent in the `User-Agent` header of every request.
-    public static let version = "0.1.0"  // x-release-please-version
+    public static let version = "0.2.0-beta"  // x-release-please-version
 
     /// Where the client sends its requests: one of the API’s environments, or any base URL.
     public struct Environment: Hashable, Sendable {

@@ -21,8 +21,8 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 ## Setup
 
 ```swift
-import DevSwiftPkgTest
 import Foundation
+import ScalarGalaxy
 
 let client = ScalarGalaxyClient()
 ```
@@ -37,11 +37,12 @@ It's easy to say you know them all, but do you really? Retrieve all the planets 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`PlanetListResponse`](./Sources/DevSwiftPkgTest/Models/Planets/PlanetListResponse.swift) |
+| Request | [`PlanetsResource.ListParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Response | [`PlanetsResource.ListResponse`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
 
 ```swift
-let planetListResponse = try await client.planets.list()
-print(planetListResponse)
+let listResponse = try await client.planets.list()
+print(listResponse)
 ```
 
 ### Create a planet
@@ -50,11 +51,11 @@ Time to play god and create a new planet. What do you think? Ah, don't think too
 
 | Direction | Type |
 | --- | --- |
-| Request | [`Planet`](./Sources/DevSwiftPkgTest/Models/Planets/Planet.swift) |
-| Response | [`Planet`](./Sources/DevSwiftPkgTest/Models/Planets/Planet.swift) |
+| Request | [`PlanetsResource.CreateParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
 
 ```swift
-let planet = try await client.planets.create(Planet(name: "Mars", type: PlanetType.terrestrial))
+let planet = try await client.planets.create(name: "Mars", type: Planet.PlanetType.terrestrial)
 print(planet)
 ```
 
@@ -64,7 +65,7 @@ You'll better learn a little bit more about the planets. It might come in handy 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`Planet`](./Sources/DevSwiftPkgTest/Models/Planets/Planet.swift) |
+| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
 
 ```swift
 let planet = try await client.planets.retrieve(1)
@@ -77,11 +78,11 @@ Sometimes you make mistakes, that's fine. No worries, you can update all planets
 
 | Direction | Type |
 | --- | --- |
-| Request | [`Planet`](./Sources/DevSwiftPkgTest/Models/Planets/Planet.swift) |
-| Response | [`Planet`](./Sources/DevSwiftPkgTest/Models/Planets/Planet.swift) |
+| Request | [`PlanetsResource.UpdateParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Response | [`Planet`](./Sources/ScalarGalaxy/Models/Planets/Planet.swift) |
 
 ```swift
-let planet = try await client.planets.update(1, Planet(name: "Mars", type: PlanetType.terrestrial))
+let planet = try await client.planets.update(1, name: "Mars", type: Planet.PlanetType.terrestrial)
 print(planet)
 ```
 
@@ -99,14 +100,15 @@ Got a crazy good photo of a planet? Share it with the world!
 
 | Direction | Type |
 | --- | --- |
-| Response | [`PlanetUploadImageResponse`](./Sources/DevSwiftPkgTest/Models/Planets/PlanetUploadImageResponse.swift) |
+| Request | [`PlanetsResource.UploadImageParams`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
+| Response | [`PlanetsResource.UploadImageResponse`](./Sources/ScalarGalaxy/Resources/PlanetsResource.swift) |
 
 ```swift
-let planetUploadImageResponse = try await client.planets.uploadImage(
+let uploadImageResponse = try await client.planets.uploadImage(
     1,
     image: FilePart(fileURL: URL(fileURLWithPath: "/path/to/file"))
 )
-print(planetUploadImageResponse)
+print(uploadImageResponse)
 ```
 
 ## `CelestialBodies`
@@ -117,12 +119,12 @@ Celestial bodies are the planets and satellites in the Scalar Galaxy.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`CelestialBody`](./Sources/DevSwiftPkgTest/Models/CelestialBodies/CelestialBody.swift) |
-| Response | [`CelestialBody`](./Sources/DevSwiftPkgTest/Models/CelestialBodies/CelestialBody.swift) |
+| Request | [`CelestialBodiesResource.CreateParams`](./Sources/ScalarGalaxy/Resources/CelestialBodiesResource.swift) |
+| Response | [`CelestialBody`](./Sources/ScalarGalaxy/Models/CelestialBodies/CelestialBody.swift) |
 
 ```swift
 let celestialBody = try await client.celestialBodies.create(
-    CelestialBody.planet(Planet(name: "Mars", type: PlanetType.terrestrial))
+    body: CelestialBodyParam.planet(PlanetParam(name: "Mars", type: Planet.PlanetType.terrestrial))
 )
 print(celestialBody)
 ```
@@ -137,12 +139,14 @@ Time to create a user account, eh?
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AuthenticationCreateUserBody`](./Sources/DevSwiftPkgTest/Models/Authentication/AuthenticationCreateUserBody.swift) |
-| Response | [`User`](./Sources/DevSwiftPkgTest/Models/Authentication/User.swift) |
+| Request | [`AuthenticationResource.CreateUserParams`](./Sources/ScalarGalaxy/Resources/AuthenticationResource.swift) |
+| Response | [`User`](./Sources/ScalarGalaxy/Models/Authentication/User.swift) |
 
 ```swift
 let user = try await client.authentication.createUser(
-    AuthenticationCreateUserBody(name: "Marc", email: "marc@scalar.com", password: "i-love-scalar")
+    name: "Marc",
+    email: "marc@scalar.com",
+    password: "i-love-scalar"
 )
 print(user)
 ```
@@ -153,12 +157,13 @@ Yeah, this is the boring security stuff. Just get your super secret token and mo
 
 | Direction | Type |
 | --- | --- |
-| Request | [`Credentials`](./Sources/DevSwiftPkgTest/Models/Authentication/Credentials.swift) |
-| Response | [`Token`](./Sources/DevSwiftPkgTest/Models/Authentication/Token.swift) |
+| Request | [`AuthenticationResource.CreateTokenParams`](./Sources/ScalarGalaxy/Resources/AuthenticationResource.swift) |
+| Response | [`Token`](./Sources/ScalarGalaxy/Models/Authentication/Token.swift) |
 
 ```swift
 let token = try await client.authentication.createToken(
-    Credentials(email: "marc@scalar.com", password: "i-love-scalar")
+    email: "marc@scalar.com",
+    password: "i-love-scalar"
 )
 print(token)
 ```
@@ -169,7 +174,7 @@ Find yourself they say. That's what you can do here.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`User`](./Sources/DevSwiftPkgTest/Models/Authentication/User.swift) |
+| Response | [`User`](./Sources/ScalarGalaxy/Models/Authentication/User.swift) |
 
 ```swift
 let user = try await client.authentication.listMe()
